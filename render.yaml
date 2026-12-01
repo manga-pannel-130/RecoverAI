@@ -2,10 +2,10 @@ services:
   - type: web
     name: recoverai-api
     runtime: node
+    plan: free
     rootDir: backend
     buildCommand: npm ci --include=dev && npm run db:generate
-    preDeployCommand: npm run db:migrate && npm run seed
-    startCommand: npm start
+    startCommand: npm run db:migrate && npm run seed && npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -21,6 +21,7 @@ services:
 
 databases:
   - name: recoverai-db
+    plan: free
     databaseName: recoverai
     user: recoverai
     ipAllowList: []

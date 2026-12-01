@@ -13,7 +13,7 @@ Express 5 API, Prisma/PostgreSQL persistence, optional Groq diagnosis, determini
 
 Seeding is idempotent and uses `DEMO_` IDs; it never clears normal data. Explicit demo-only reset requires `npm run seed -- --reset --confirm-reset` and is refused when `NODE_ENV=production`.
 
-The Render Blueprint runs migrations and the default synthetic seed before each deployment. That seed creates 30 demo customers and 100 demo payments and skips existing IDs, so it is safe to rerun. Do not seed real customer or payment information into the public demo.
+The Free Render service runs migrations and the default synthetic seed at API startup, before Express listens. The seed creates 30 demo customers and 100 demo payments and skips existing IDs, so it is safe to rerun after a cold start. Do not seed real customer or payment information into the public demo.
 
 ## Environment
 
