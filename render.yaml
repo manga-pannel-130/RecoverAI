@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: recoverai-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run db:generate
+    preDeployCommand: npm run db:migrate && npm run seed
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: recoverai-db
+          property: connectionString
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+
+databases:
+  - name: recoverai-db
+    databaseName: recoverai
+    user: recoverai
+    ipAllowList: []
